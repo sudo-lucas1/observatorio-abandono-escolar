@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Observatório do Abandono Escolar | Itapipoca</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topo">
+  <div>
+    <span class="sobre">PESQUISA</span>
+    <h1>Observatório do Abandono Escolar</h1>
+    <p>Condições socioeconômicas e permanência na escola</p>
+  </div>
+  <div class="marca">DADOS<br><b>EDUCAÇÃO</b></div>
+</header>
+
+<main>
+  <form class="filtros" method="get">
+    <label>Ano
+      <select name="ano">{% for x in anos %}<option value="{{x}}" {% if x==ano %}selected{% endif %}>{{x}}</option>{% endfor %}</select>
+    </label>
+    <label>Etapa de ensino
+      <select name="etapa">
+        <option {% if etapa=="Ensino Médio" %}selected{% endif %}>Ensino Médio</option>
+        <option {% if etapa=="Ensino Fundamental" %}selected{% endif %}>Ensino Fundamental</option>
+      </select>
+    </label>
+    <label>Localização
+      <select name="local">{% for x in locais %}<option value="{{x}}" {% if x==local %}selected{% endif %}>{{x}}</option>{% endfor %}</select>
+    </label>
+    <label>Classificação INSE
+      <select name="grupo">{% for x in grupos %}<option value="{{x}}" {% if x==grupo %}selected{% endif %}>{{x}}</option>{% endfor %}</select>
+    </label>
+    <button type="submit">Aplicar filtros</button>
+    <a class="limpar" href="/">Limpar</a>
+  </form>
+
+  {% if aviso_dados %}<div class="nota aviso-dados">{{ aviso_dados }}</div>{% endif %}
+
+  <section class="indicadores">
+    <article class="indicador"><span>Taxa média de abandono</span><strong>{{taxa}}%</strong><small>Média simples das escolas com dados disponíveis</small></article>
+    <article class="indicador"><span>Escolas analisadas</span><strong>{{qtd_escolas}}</strong><small>Escolas distintas no recorte</small></article>
+    <article class="indicador"><span>Registros analisados</span><strong>{{qtd_registros}}</strong><small>Observações após os filtros</small></article>
+  </section>
+
+  <section class="grade">
+    <article class="painel grande">{{ grafico_ano|safe }}</article>
+    <article class="painel">{{ grafico_inse|safe }}</article>
+    <article class="painel">{{ grafico_local|safe }}</article>
+    <article class="painel grande">{{ grafico_rank|safe }}</article>
+  </section>
+
+  <aside class="nota">
+    <b>Como interpretar:</b> o INSE é um indicador socioeconômico agregado da escola.
+  </aside>
+</main>
+<footer>Abandono escolar em Itapipoca</footer>
+</body>
+</html>
