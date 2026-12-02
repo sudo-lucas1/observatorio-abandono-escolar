@@ -3,59 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Observatório do Abandono Escolar | Itapipoca</title>
+  <title>Observatório | Itapipoca</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<header class="topo">
-  <div>
-    <span class="sobre">PESQUISA</span>
-    <h1>Observatório do Abandono Escolar</h1>
-    <p>Condições socioeconômicas e permanência na escola</p>
-  </div>
-  <div class="marca">DADOS<br><b>EDUCAÇÃO</b></div>
-</header>
 
-<main>
-  <form class="filtros" method="get">
-    <label>Ano
+<div class="page">
+  <header class="header">
+    <div class="titles">
+      <span class="badge-simple">Itapipoca</span>
+      <h1>Abandono Escolar</h1>
+    </div>
+  </header>
+
+  <form class="filter-box" method="get">
+    <div class="field">
+      <label>Ano</label>
       <select name="ano">{% for x in anos %}<option value="{{x}}" {% if x==ano %}selected{% endif %}>{{x}}</option>{% endfor %}</select>
-    </label>
-    <label>Etapa de ensino
+    </div>
+    <div class="field">
+      <label>Etapa</label>
       <select name="etapa">
         <option {% if etapa=="Ensino Médio" %}selected{% endif %}>Ensino Médio</option>
         <option {% if etapa=="Ensino Fundamental" %}selected{% endif %}>Ensino Fundamental</option>
       </select>
-    </label>
-    <label>Localização
+    </div>
+    <div class="field">
+      <label>Local</label>
       <select name="local">{% for x in locais %}<option value="{{x}}" {% if x==local %}selected{% endif %}>{{x}}</option>{% endfor %}</select>
-    </label>
-    <label>Classificação INSE
+    </div>
+    <div class="field">
+      <label>INSE</label>
       <select name="grupo">{% for x in grupos %}<option value="{{x}}" {% if x==grupo %}selected{% endif %}>{{x}}</option>{% endfor %}</select>
-    </label>
-    <button type="submit">Aplicar filtros</button>
-    <a class="limpar" href="/">Limpar</a>
+    </div>
+    <div class="actions">
+      <button type="submit">Filtrar</button>
+      <a href="/" class="clear-link">Limpar</a>
+    </div>
   </form>
 
-  {% if aviso_dados %}<div class="nota aviso-dados">{{ aviso_dados }}</div>{% endif %}
+  {% if aviso_dados %}<div class="alert">{{ aviso_dados }}</div>{% endif %}
 
-  <section class="indicadores">
-    <article class="indicador"><span>Taxa média de abandono</span><strong>{{taxa}}%</strong><small>Média simples das escolas com dados disponíveis</small></article>
-    <article class="indicador"><span>Escolas analisadas</span><strong>{{qtd_escolas}}</strong><small>Escolas distintas no recorte</small></article>
-    <article class="indicador"><span>Registros analisados</span><strong>{{qtd_registros}}</strong><small>Observações após os filtros</small></article>
+  <section class="kpi-grid">
+    <div class="kpi">
+      <span class="label">Taxa Média</span>
+      <span class="value">{{taxa}}%</span>
+    </div>
+    <div class="kpi">
+      <span class="label">Escolas</span>
+      <span class="value">{{qtd_escolas}}</span>
+    </div>
+    <div class="kpi">
+      <span class="label">Registros</span>
+      <span class="value">{{qtd_registros}}</span>
+    </div>
   </section>
 
-  <section class="grade">
-    <article class="painel grande">{{ grafico_ano|safe }}</article>
-    <article class="painel">{{ grafico_inse|safe }}</article>
-    <article class="painel">{{ grafico_local|safe }}</article>
-    <article class="painel grande">{{ grafico_rank|safe }}</article>
+  <section class="charts-area">
+    <div class="panel">{{ grafico_ano|safe }}</div>
+    <div class="panel">{{ grafico_inse|safe }}</div>
+    <div class="panel">{{ grafico_local|safe }}</div>
+    <div class="panel">{{ grafico_rank|safe }}</div>
   </section>
 
-  <aside class="nota">
-    <b>Como interpretar:</b> o INSE é um indicador socioeconômico agregado da escola.
-  </aside>
-</main>
-<footer>Abandono escolar em Itapipoca</footer>
+  <footer class="footer">
+    <p>O INSE indica o nível socioeconômico agregado da escola.</p>
+  </footer>
+</div>
+
 </body>
 </html>

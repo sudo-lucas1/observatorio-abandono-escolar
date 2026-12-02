@@ -1,292 +1,182 @@
-/* ==========================================================
-   OBSERVATÓRIO DO ABANDONO ESCOLAR — CSS PERSONALIZÁVEL
-   Altere as configurações da primeira parte para modificar
-   facilmente a aparência do dashboard.
-   ========================================================== */
-
-
-/* ---------- PERSONALIZAÇÃO RÁPIDA ---------- */
-
 :root {
-    /* CORES */
-    --cor-fundo: #f5f7fa;
-    --cor-superficie: #ffffff;
-    --cor-texto: #182230;
-    --cor-texto-suave: #667085;
-    --cor-destaque: #245b8f;
-    --cor-borda: #e5eaf0;
-    --cor-borda-controle: #d0d5dd;
-
-    /* FONTES */
-    --fonte-principal: Arial, Helvetica, sans-serif;
-
-    /* TAMANHOS */
-    --tamanho-titulo: 27px;
-    --tamanho-subtitulo: 14px;
-    --tamanho-texto: 14px;
-    --tamanho-numeros: 30px;
-
-    /* FORMATO */
-    --raio-cartoes: 10px;
-    --raio-campos: 6px;
-
-    /* ESPAÇAMENTOS */
-    --largura-conteudo: 1250px;
-    --espaco-padrao: 16px;
-    --altura-espaco-cabecalho: 30px;
-
-    /* CABEÇALHO */
-    --fundo-cabecalho: #ffffff;
-}
-
-
-/* ---------- CONFIGURAÇÕES GERAIS ---------- */
-
-* {
-    box-sizing: border-box;
+  --bg: #fafbfc;
+  --card: #ffffff;
+  --text: #2f3437;
+  --text-light: #787f84;
+  --border: #e1e4e8;
+  --accent: #2563eb;
+  --radius: 8px;
 }
 
 body {
-    margin: 0;
-    background: var(--cor-fundo);
-    color: var(--cor-texto);
-    font-family: var(--fonte-principal);
-    font-size: var(--tamanho-texto);
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  padding: 40px 20px;
 }
 
-
-/* ---------- CABEÇALHO ---------- */
-
-.topo {
-    background: var(--fundo-cabecalho);
-    border-bottom: 1px solid var(--cor-borda);
-    padding: var(--altura-espaco-cabecalho) max(5vw, 24px);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.page {
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-.sobre {
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    color: var(--cor-destaque);
-    font-weight: bold;
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
 }
 
-.topo h1 {
-    font-size: var(--tamanho-titulo);
-    margin: 9px 0 5px;
+.badge-simple {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  font-weight: 600;
 }
 
-.topo p {
-    color: var(--cor-texto-suave);
-    margin: 0;
-    font-size: var(--tamanho-subtitulo);
+.header h1 {
+  font-size: 22px;
+  margin: 4px 0 0 0;
+  font-weight: 600;
 }
 
-.marca {
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--cor-destaque);
-    text-align: right;
-    border-left: 2px solid var(--cor-borda);
-    padding-left: 16px;
-    line-height: 1.6;
+.meta-brand {
+  font-size: 11px;
+  color: var(--text-light);
+  letter-spacing: 1px;
+  font-weight: 500;
 }
 
-
-/* ---------- ÁREA PRINCIPAL ---------- */
-
-main {
-    max-width: var(--largura-conteudo);
-    margin: 28px auto;
-    padding: 0 22px;
+.filter-box {
+  display: flex;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: var(--radius);
+  align-items: flex-end;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
 }
 
-
-/* ---------- FILTROS ---------- */
-
-.filtros {
-    display: flex;
-    gap: 14px;
-    align-items: end;
-    flex-wrap: wrap;
-    background: var(--cor-superficie);
-    border: 1px solid var(--cor-borda);
-    border-radius: var(--raio-cartoes);
-    padding: 17px;
-    margin-bottom: 18px;
+.field {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-label {
-    display: grid;
-    gap: 7px;
-    color: var(--cor-texto-suave);
-    font-size: 12px;
-    font-weight: bold;
+.field label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-light);
 }
 
-select {
-    min-width: 145px;
-    padding: 10px;
-    border: 1px solid var(--cor-borda-controle);
-    border-radius: var(--raio-campos);
-    background: var(--cor-superficie);
-    color: var(--cor-texto);
-    font: inherit;
+.field select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+  color: var(--text);
 }
 
-button {
-    background: var(--cor-destaque);
-    color: #ffffff;
-    border: 0;
-    border-radius: var(--raio-campos);
-    padding: 11px 17px;
-    cursor: pointer;
-    font-weight: bold;
-    font: inherit;
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
 
-button:hover {
-    filter: brightness(0.92);
+.actions button {
+  background: var(--text);
+  color: #fff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 500;
 }
 
-.limpar {
-    font-size: 13px;
-    color: var(--cor-destaque);
-    padding: 10px;
-    text-decoration: none;
+.actions button:hover {
+  background: var(--accent);
 }
 
-
-/* ---------- INDICADORES ---------- */
-
-.indicadores {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--espaco-padrao);
-    margin: 18px 0;
+.clear-link {
+  font-size: 12px;
+  color: var(--text-light);
+  text-decoration: none;
 }
 
-.indicador,
-.painel,
-.nota {
-    background: var(--cor-superficie);
-    border: 1px solid var(--cor-borda);
-    border-radius: var(--raio-cartoes);
+.clear-link:hover {
+  color: var(--text);
 }
 
-.indicador {
-    padding: 20px;
+.alert {
+  background: #fffbeb;
+  border: 1px solid #fef3c7;
+  color: #92400e;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 20px;
 }
 
-.indicador span,
-.indicador small {
-    display: block;
-    color: var(--cor-texto-suave);
-    font-size: 12px;
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-.indicador strong {
-    display: block;
-    font-size: var(--tamanho-numeros);
-    margin: 9px 0;
-    color: var(--cor-destaque);
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: var(--radius);
+  text-align: center;
 }
 
-.indicador small {
-    font-size: 11px;
+.kpi .label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-light);
+  margin-bottom: 4px;
 }
 
-
-/* ---------- GRÁFICOS ---------- */
-
-.grade {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--espaco-padrao);
+.kpi .value {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
 }
 
-.painel {
-    padding: 8px;
-    min-width: 0;
+.charts-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.grande {
-    grid-column: span 2;
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: var(--radius);
+  overflow-x: auto;
 }
 
-
-/* ---------- AVISOS E EXPLICAÇÕES ---------- */
-
-.nota {
-    margin-top: 18px;
-    padding: 16px;
-    color: #475467;
-    font-size: 12px;
-    line-height: 1.6;
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 11px;
+  color: var(--text-light);
 }
 
-.aviso-dados {
-    border-left: 3px solid var(--cor-destaque);
-    margin: 0 0 16px;
-}
-
-.aviso {
-    background: var(--cor-superficie);
-    border: 1px solid var(--cor-borda);
-    border-radius: 12px;
-    padding: 35px;
-    margin-top: 60px;
-}
-
-.aviso p {
-    line-height: 1.6;
-    color: var(--cor-texto-suave);
-}
-
-
-/* ---------- RODAPÉ ---------- */
-
-footer {
-    text-align: center;
-    color: var(--cor-texto-suave);
-    font-size: 11px;
-    padding: 25px;
-}
-
-
-/* ---------- CELULAR E TABLET ---------- */
-
-@media (max-width: 700px) {
-
-    .topo {
-        padding: 24px;
-        align-items: flex-start;
-    }
-
-    .marca {
-        display: none;
-    }
-
-    .indicadores {
-        grid-template-columns: 1fr;
-    }
-
-    .grade {
-        grid-template-columns: 1fr;
-    }
-
-    .grande {
-        grid-column: span 1;
-    }
-
-    .filtros label,
-    .filtros select {
-        width: 100%;
-    }
-
-    .filtros button {
-        width: 100%;
-    }
+@media (max-width: 600px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
 }

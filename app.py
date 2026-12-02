@@ -4,7 +4,7 @@ import plotly.express as px
 import plotly.io as pio
 from pathlib import Path
 
-app = Flask(__name__, static_folder="public", static_url_path="")
+app = Flask(__name__)
 DATA_FILE = Path(__file__).parent / "dados_dashboard.csv"
 
 
